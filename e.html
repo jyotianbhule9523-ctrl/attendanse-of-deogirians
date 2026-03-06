@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Admin Dashboard</title>
+<link rel="stylesheet" href="e.css">
+</head>
+<body>
+    <nav>
+     <img src="download.jpg"height ="60px",widght="60px" alt="Students">
+    <h1> Deogirian's Attendance</h1>
+    
+<div class="deogiri">
+  <a href="index.html"><button>Home</button></a>
+    <a href="e.html"> <button>Treditional</button> </a>
+    <a href="parent .html"> <button>Biomatric</button> </a>
+    <a href="aboutus.html"><button>About us</button> </a>
+     <a href="extra.html"> <button>holiday setting</button> </a>
+     <a href="contactus.html"><button>  Contact Us</button></a>
+     
+       </div>
+      
+</nav>
+
+
+
+<div class="container">
+
+  <!-- FORM -->
+  <div class="card">
+    <h2>Add / Edit Student</h2>
+    <input type="text" id="name" placeholder="Student Name">
+    <input type="text" id="prn" placeholder="PRN Number">
+
+    <select id="department">
+      <option value="">Select Department</option>
+      <option>BCA</option>
+      <option>BBA</option>
+      <option>BCS</option>
+      <option>MCA</option>
+      <option>MBA</option>
+      <option>BSC</option>
+      <option>MSC</option>
+    </select>
+
+    <button onclick="saveStudent()">Save Student</button>
+  </div>
+
+  <!-- SEARCH + EXPORT -->
+  <div class="card">
+    <input type="text" id="search" placeholder="Search..."
+      onkeyup="searchStudent()">
+    <button onclick="exportToExcel()">Export Excel</button>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <div class="box">
+      <h3>Total Students</h3>
+      <p id="totalStudents">0</p>
+    </div>
+    <div class="box">
+      <h3>Average Attendance</h3>
+      <p id="avgAttendance">0%</p>
+    </div>
+    <div class="box">
+      <h3>Highest Attendance</h3>
+      <p id="maxAttendance">0%</p>
+    </div>
+    <div class="box">
+      <h3>Lowest Attendance</h3>
+      <p id="minAttendance">0%</p>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="card full">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>PRN</th>
+          <th>Department</th>
+          <th>Attendance %</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable"></tbody>
+    </table>
+
+    <div id="pagination"></div>
+  </div>
+
+</div>
+
+<script src="e.js"></script>
+</body>
+<footer>
+    <p>© 2026 Deogiri College, Chhatrapati Sambhajinagar | Smart Attendance System</p>
+</footer>
+</html>

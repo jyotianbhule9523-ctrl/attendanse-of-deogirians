@@ -1,0 +1,184 @@
+:root {
+    --primary: #1a3360;
+    --secondary: #f7ecec;
+    --bg: #050505;
+    --dark: #1f2937;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+}
+
+header {
+  background: #1e3c72;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f3f7;
+}
+.close {
+    float: right;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+
+:root {
+    --primary: #1a3360;
+    --secondary: #f7ecec;
+    --bg: #050505;
+    --dark: #1f2937;
+}
+
+
+nav {
+    background: #0e0a3d;
+    padding: 15px 40px;
+    display: flex;
+    
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(231, 227, 227, 0.923);
+}
+
+nav h1 {
+    color:rgb(216, 214, 214);
+    padding: 0px 20px;
+    text-align: left;
+    
+    justify-content: center;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+nav button {
+    background: var(--primary);
+    color: rgb(241, 238, 238);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+nav button:hover {
+    background: var(--secondary);
+}
+
+.deogiri{
+    margin-left: auto;
+    justify-content: space-between;
+    color: #fcf6f6;
+    line-gap-override: var(--bg);
+}
+:root {
+    --primary: #1a3360;
+    --secondary: #f7ecec;
+    --bg: #050505;
+    --dark: #1f2937;
+}
+
+.college{
+    display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      padding: 50px;
+      background:#a2d3c1 ;
+       border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(1, 23, 94, 0.1);
+
+}
+footer {
+    background: #1e293b;
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+}
+
+
+.container {
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.card.full {
+  overflow-x: auto;
+}
+
+
+
+button {
+  background: #1e3c72;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #16325c;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.summary .box {
+  background: #1e3c72;
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #05132c;
+  color: white;
+}
+
+#pagination {
+  margin-top: 15px;
+  text-align: center;
+}
+
+#pagination button {
+  width: auto;
+  padding: 5px 12px;
+  margin: 3px;
+}
+
+/* Mobile */
+@media(max-width:768px) {
+  th, td {
+    font-size: 12px;
+  }
+}

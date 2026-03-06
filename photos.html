@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deogiri College Attendance Dashboard</title>
+
+<style>
+
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: linear-gradient(45deg, #800000, #a00000);
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* ===== DASHBOARD CARDS ===== */
+.dashboard {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    width: 220px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.card h3 {
+    color: #800000;
+}
+
+/* ===== SLIDESHOW ===== */
+.slideshow {
+    width: 90%;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.slide img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+/* ===== CATEGORY BUTTONS ===== */
+.categories {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.categories button {
+    background: #800000;
+    color: white;
+    padding: 8px 18px;
+    margin: 5px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.categories button:hover {
+    background: gold;
+    color: #800000;
+}
+
+/* ===== GALLERY GRID ===== */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.gallery-item {
+    position: relative;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* ===== ADMIN PANEL ===== */
+.admin-panel {
+    background: white;
+    margin: 30px;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.admin-panel input, .admin-panel select {
+    padding: 8px;
+    margin: 5px;
+}
+
+/* ===== MODAL ===== */
+.modal {
+    display: none;
+    position: fixed;
+    background: rgba(0,0,0,0.9);
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    padding-top: 100px;
+    text-align: center;
+}
+
+.modal img {
+    width: 60%;
+    border-radius: 10px;
+}
+
+.close {
+    position: absolute;
+    right: 40px;
+    top: 30px;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+}
+
+footer {
+    background: #800000;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Deogirian's Attendance & Gallery </h1>
+</header>
+
+<!-- ===== DASHBOARD ATTENDANCE ===== -->
+<div class="dashboard">
+    <div class="card">
+        <h3>Total Students</h3>
+        <p id="totalStudents">120</p>
+    </div>
+    <div class="card">
+        <h3>Present Today</h3>
+        <p id="presentToday">95</p>
+    </div>
+    <div class="card">
+        <h3>Average Attendance</h3>
+        <p id="avgAttendance">82%</p>
+    </div>
+</div>
+
+<!-- ===== SLIDESHOW ===== -->
+<div class="slideshow">
+    <div class="slide"><img src="unnamed (1).webp"></div>
+    <div class="slide"><img src="WhatsApp Image 2026-03-04 at 15.51.17.jpeg"></div>
+    <div class="slide"><img src="degiri.jfif"></div>
+</div>
+
+<div class="categories">
+    <button onclick="filterGallery('all')">All</button>
+    <button onclick="filterGallery('Events')">Events</button>
+    <button onclick="filterGallery('Campus')">Campus</button>
+    <button onclick="filterGallery('Cultural')">Cultural</button>
+    <button onclick="filterGallery('Sports')">Sports</button>
+</div>
+
+
+<!-- ===== ADMIN UPLOAD PANEL ===== -->
+<div class="admin-panel">
+    <h3>Admin Upload Photo</h3>
+    <input type="text" id="imgURL" placeholder="Image URL">
+    <select id="category">
+        <option value="Events">Events</option>
+        <option value="Campus">Campus</option>
+        <option value="Cultural">Cultural</option>
+        <option value="Sports">Sports</option>
+    </select>
+    <button onclick="addImage()">Upload</button>
+</div>
+
+<!-- ===== MODAL ===== -->
+<div id="myModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img id="modalImg">
+</div>
+<img src ="images (2).jfif"height ="400px",widght="400px" alt="Students">
+<img src ="images (3).jfif"height ="400px",widght="400px" alt="Students">
+<img src ="images (4).jfif"height ="400px",widght="400px" alt="Students">
+<img src ="images (5).jfif"height ="400px",widght="400px" alt="Students">
+<img src ="images (6).jfif"height ="400px",widght="400px" alt="Students">
+<img src ="images (1).jfif"height ="400px",widght="400px" alt="Students">
+<img src ="WhatsApp Image 2026-03-04 at 15.51.11.jpeg"height ="400px",widght="400px" alt="Students">
+<img src ="WhatsApp Image 2026-03-04 at 15.51.12.jpeg"height ="400px",widght="400px" alt="Students">
+<img src ="WhatsApp Image 2026-03-04 at 15.51.13.jpeg"height ="400px",widght="400px" alt="Students">
+<img src ="WhatsApp Image 2026-03-04 at 15.51.15.jpeg"height ="400px",widght="400px" alt="Students">
+<img src ="WhatsApp Image 2026-03-04 at 15.51.17.jpeg"height ="400px",widght="400px" alt="Students">
+<img src ="WhatsApp Image 2026-03-04 at 15.51.18 (1).jpeg"height ="400px",widght="400px" alt="Students">
+<img src ="WhatsApp Image 2026-03-04 at 15.51.18.jpeg"height ="400px",widght="400px" alt="Students">
+<img src ="WhatsApp Image 2026-03-04 at 15.51.19 (1).jpeg"height ="400px",widght="400px" alt="Students">
+<img src ="WhatsApp Image 2026-03-04 at 15.51.19.jpeg"height ="400px",widght="400px" alt="Students">
+<img src ="WhatsApp Image 2026-03-04 at 15.51.20 (1).jpeg"height ="400px",widght="400px" alt="Students">
+<img src ="WhatsApp Image 2026-03-04 at 15.51.20 (2).jpeg"height ="400px",widght="400px" alt="Students">
+<img src ="WhatsApp Image 2026-03-04 at 15.51.21.jpeg"height ="400px",widght="400px" alt="Students">
+<img src ="WhatsApp Image 2026-03-04 at 15.51.22 (1).jpeg"height ="400px",widght="400px" alt="Students">
+<img src ="WhatsApp Image 2026-03-04 at 15.51.23.jpeg"height ="400px",widght="400px" alt="Students">
+<img src ="images (6).jfif"height ="400px",widght="400px" alt="Students">
+
+
+<footer>
+© 2026 Deogiri College | Attendance Management System
+</footer>
+
+<script>
+
+/* ===== SLIDESHOW AUTO ===== */
+let slideIndex = 0;
+showSlides();
+
+function showSlides() {
+    let slides = document.getElementsByClassName("slide");
+    for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+    slideIndex++;
+    if (slideIndex > slides.length) { slideIndex = 1; }
+    slides[slideIndex - 1].style.display = "block";
+    setTimeout(showSlides, 3000);
+}
+
+/* ===== GALLERY DATA ===== */
+let images = [
+    {url:"https://via.placeholder.com/400?text=Event+1", category:"Events"},
+    {url:"https://via.placeholder.com/400?text=Campus+View", category:"Campus"},
+    {url:"https://via.placeholder.com/400?text=Cultural+Fest", category:"Cultural"},
+    {url:"https://via.placeholder.com/400?text=Sports+Match", category:"Sports"}
+];
+
+function displayGallery(list){
+    let gallery = document.getElementById("gallery");
+    gallery.innerHTML="";
+    list.forEach(img=>{
+        gallery.innerHTML += `
+        <div class="gallery-item">
+            <img src="${img.url}" onclick="openModal(this)">
+        </div>`;
+    });
+}
+
+function filterGallery(category){
+    if(category==="all"){
+        displayGallery(images);
+    } else {
+        let filtered = images.filter(img=>img.category===category);
+        displayGallery(filtered);
+    }
+}
+
+function addImage(){
+    let url = document.getElementById("imgURL").value;
+    let category = document.getElementById("category").value;
+    if(url){
+        images.push({url, category});
+        displayGallery(images);
+        alert("Image Uploaded Successfully");
+    }
+}
+
+/* ===== MODAL ===== */
+function openModal(img){
+    document.getElementById("myModal").style.display="block";
+    document.getElementById("modalImg").src=img.src;
+}
+
+function closeModal(){
+    document.getElementById("myModal").style.display="none";
+}
+
+displayGallery(images);
+
+</script>
+
+</body>
+</html>

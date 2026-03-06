@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deogiri College Attendance System</title>
+    <link rel="stylesheet" href="parent.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+<nav>
+     <img src="download.jpg"height ="60px",widght="60px" alt="Students">
+    <h1> Deogirian's Attendance</h1>
+    
+<div class="deogiri">
+    <a href="index.html"><button>Home</button></a>
+     <a href="e.html"> <button>Treditional</button> </a>
+    <a href="parent .html"> <button>Biomatric</button> </a>
+    <a href="aboutus.html"><button>About us</button> </a>
+    <a href="extra.html"> <button>holiday setting</button> </a>
+    <a href="contactus.html"><button>  Contact Us</button></a>
+       </div>
+      
+</nav>
+
+    
+
+    <!-- Teacher Panel -->
+    <div class="card">
+        <h2>Generate QR for Class</h2>
+        <button onclick="generateQR()">Generate QR Code</button>
+        <div id="qrcode"></div>
+    </div>
+
+    <!-- Student Panel -->
+    <div class="card">
+        <h2>Mark Attendance</h2>
+        <input type="text" id="studentName" placeholder="Enter Student Name">
+        <button onclick="markAttendance()">Mark Present</button>
+    </div>
+
+    <!-- Face Recognition Demo -->
+    <div class="card">
+        <h2>Face Recognition (Demo)</h2>
+        <video id="video" width="200" autoplay></video>
+        <button onclick="startCamera()">Start Camera</button>
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="card">
+        <h2>Attendance Records</h2>
+        <table id="attendanceTable">
+            <tr>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Percentage</th>
+                <th>Internal Marks</th>
+            </tr>
+        </table>
+        <button onclick="exportCSV()">Export to Excel</button>
+    </div>
+
+    <!-- Defaulter List -->
+    <div class="card">
+        <h2>Defaulter List (Below 75%)</h2>
+        <ul id="defaulterList"></ul>
+    </div>
+
+<script src="parent.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</body>
+</html>
